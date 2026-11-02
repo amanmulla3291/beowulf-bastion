@@ -1,0 +1,7 @@
+#!/bin/sh
+# Optional safety net: blocks commits that stage private automation or secrets.
+# Enable once per clone:  git config core.hooksPath .githooks
+bad=$(git diff --cached --name-only | grep -E '(^|/)(bastion-scripts|scripts|private)/|munge\.key|\.pem$|\.key$|switch-config|dlink-config')
+if [ -n "$bad" ]; then
+  echo "Commit blocked - private/sensitive files staged:"; echo "$bad"; exit 1
+fi

@@ -1,0 +1,32 @@
+# ---- Private automation (to be disclosed later) ----
+/bastion-scripts/
+/scripts/
+/private/
+*.sh.private
+
+# ---- Secrets & sensitive artefacts ----
+*.key
+munge.key
+*.pem
+*.p12
+*.env
+.env*
+id_rsa*
+id_ed25519*
+*.ovpn
+
+# ---- Raw backups / switch configs / state dumps ----
+*.tar.gz
+*.tgz
+*.bak
+switch-config*
+dlink-config*
+pre-change-snapshot*/
+backups/
+*.log
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
