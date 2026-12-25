@@ -1,16 +1,21 @@
-# Implementation Phases
+# Build Timeline
 
-## Phase 0: Pre-change backup
-Capture network, firewall, Slurm/Munge, storage and NAT state; download the switch config; prepare rollback.
+All dates are 2026.
 
-## Phase 1: Switch configuration
-Create VLANs 10/20/100/999; configure Azlea uplink and Master trunk; assign worker and management ports; disable unused ports; set switch management address; save and download the config.
-
-## Phase 2: Master configuration
-VLAN interfaces and static addressing; firewall zones; Munge; Slurm controller; shared storage; XFS quotas; package mirror; review legacy forwarding/NAT; verify Tailscale.
-
-## Phase 3: Worker installation
-Manual USB install; hostnames; static HPC IPs; SSH; packages; Munge key; Slurm build; NFS mounts; firewall; verify isolation. The first worker is the validation pilot.
-
-## Phase 4: Acceptance testing
-Network isolation, services, Slurm jobs, storage/quotas, full regression, rollback validation, final documentation.
+| Date | Milestone |
+|---|---|
+| 16 Nov | Project starts with two switches and a hardware list |
+| 28 Nov | Design settled: one management node, two login nodes, up to seven compute nodes |
+| 29 Nov | `mgmt01` installed |
+| 30 Nov | Switch configured with VLANs 10, 100 and 999; `node01`–`node04` installed over the network |
+| 1 Dec | `login01` and `login02` installed |
+| 8 Dec | `site.yml` run; `verify.yml` passes on all seven PCs |
+| 9 Dec | FreeIPA deployed and tested; CPU benchmarks run |
+| 10 Dec | Netdata tried on `mgmt01` and `node01` |
+| 15 Dec | Netdata on all seven PCs; first off-machine backup and file restore |
+| 17 Dec | Full `site.yml` run with 0 failed tasks; backup faults fixed; job portal v4 installed |
+| 18 Dec | AEGIS app connected to live cluster data |
+| 22 Dec | Job portal v5 live on both login nodes; `gpu01` runs its first job |
+| 23 Dec | Environment modules available |
+| 25 Dec | Cluster recorded as down for electrical maintenance |
+| 27 Dec | Expected power-on (estimate) |

@@ -1,10 +1,23 @@
 # Glossary
+- **Ansible playbook**: a list of settings applied to many machines
+- **Beowulf cluster**: ordinary PCs joined by a network to work as one computer
+- **Drained**: a Slurm node that finishes its jobs but takes no new ones
+- **FreeIPA**: central accounts, sign-in, access rules and DNS
+- **HAProxy**: shares web requests between servers
+- **HBAC**: rules for which user may use which service on which host
 - **HPC**: High-Performance Computing
-- **Master / head node**: coordinates the cluster
-- **Worker / compute node**: executes jobs
-- **Slurm**: workload manager; `slurmctld` controller, `slurmd` node daemon
-- **Munge**: shared-key authentication for Slurm
-- **NFS**: Network File System
-- **VLAN**: virtual LAN for traffic separation
-- **root_squash / no_root_squash**: NFS options controlling client-root mapping
-- **XFS project quota**: directory-tree quota in XFS
+- **Idempotent**: running it twice gives the same result as once
+- **keepalived**: moves a virtual address between machines
+- **Kerberos ticket**: a time-limited pass issued after a password check
+- **Kickstart**: a file that answers every installer question
+- **Munge**: shared-key proof that a Slurm message is genuine
+- **NFS**: Network File System; a folder on one server used by others as their own
+- **PXE**: booting and installing a PC from the network
+- **Single point of failure**: one part whose loss stops everything
+- **Slurm**: workload manager; `slurmctld` is the controller, `slurmd` runs on each compute node
+- **SMART**: health readings that a disk reports about itself
+- **SSSD**: the service on each node that asks FreeIPA about users
+- **Virtual IP (VIP)**: an address that can move between two machines
+- **VLAN**: one physical switch split into separate networks
+- **WSL2**: Linux running inside Windows
+- **XFS quota**: a limit on disk use per user or project

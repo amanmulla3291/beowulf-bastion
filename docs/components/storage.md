@@ -1,22 +1,25 @@
-# Shared Storage (NFS) & Quotas
+# Shared Storage and Quotas
 
-## Layout
-Uses the Master's existing `/home` logical volume (150 GB; about 99 GB free at planning time). No free LVM extents exist for a new LV, so directories and bind mounts are used.
+`mgmt01` shares three folders over NFS, to 10.10.10.0/24 only. A program saved on a login node is already there when the job starts.
 
-```
-/home/cluster-data/
-  ├── home/    -> bind-mounted at /cluster/home
-  └── shared/  -> bind-mounted at /cluster/shared
-```
+| Folder on the nodes | Folder on `mgmt01` | Size | Use |
+|---|---|---|---|
+| `/home` | `/home` | 140 GiB | Personal files, with a limit per user |
+| `/projects` | `/srv/projects` | 100 GiB | Shared work and portal jobs, with a limit per project |
+| `/opt/apps` | `/opt/apps` | 20 GiB | Software, loaded with `module load` |
 
-## Exports
-| Path | Option |
-|---|---|
-| `/cluster/home` | `no_root_squash` (restrict to trusted HPC network) |
-| `/cluster/shared` | `root_squash` |
+Each compute node also has `/scratch`: 200 GiB of local space, not shared and not backed up.
+
+## Mount options
+Nodes mount with `rw,hard,nosuid`. With `hard`, a program waits if `mgmt01` stops answering and continues when it returns, instead of writing damaged files.
 
 ## Quotas
-Target 12-15 users. XFS project quotas: **soft 5 GB / hard 10 GB**. Enforcement must be validated with real test users and project mappings before being called operational.
+The volumes use XFS. User quotas are on for `/home` and project quotas for `/srv/projects`, so one user cannot fill the disk for everyone. To see the current limits on `mgmt01`:
 
-## Data flow
-User writes program in shared home, Slurm schedules it on a worker, the worker reads via NFS, output is written to the shared directory, and the user reads it from the Master without manual copying.
+```bash
+sudo xfs_quota -x -c 'report -h' /home
+sudo xfs_quota -x -c 'report -p -h' /srv/projects
+```
+
+## Why NFS
+Lustre and BeeGFS spread data over several storage servers. This cluster has one. NFS fits that size and is simple to recover. The cost is that `mgmt01` is both the bottleneck and a single point of failure.

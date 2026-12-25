@@ -7,3 +7,8 @@
 **Practical work:** deploy Prometheus and Grafana in test; Node Exporter on test nodes; viable Slurm metric method; HPC dashboard; pending/running/completed demo; at least three documented alerts.
 
 **Outcome:** Working PoC, exported dashboards, telemetry architecture, rollout plan.
+
+## Outcome on the cluster
+Netdata was chosen instead of Prometheus and Grafana: it gave charts for seven PCs with one package. SMART readings found worn disks in three machines and changed how Slurm places jobs. The AEGIS Android app adds alerts, checked every 15 minutes. See [Monitoring](../components/monitoring.md).
+
+**Not done:** Prometheus, Grafana, Alertmanager.

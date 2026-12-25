@@ -2,6 +2,9 @@
 /bastion-scripts/
 /scripts/
 /private/
+/bastion-ansible/
+nodes.csv
+pxe.conf
 *.sh.private
 
 # ---- Secrets & sensitive artefacts ----

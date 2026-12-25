@@ -7,3 +7,8 @@
 **Practical work:** test NFS server/client; multi-user permission tests; repeatable benchmarks with recorded conditions; outage simulation in isolated lab only; backup and restore demo; alternatives comparison.
 
 **Outcome:** Storage design, reproducible benchmarks, backup/recovery procedure, recommendations.
+
+## Outcome on the cluster
+NFS shares `/home`, `/projects` and `/opt/apps`, with matching user numbers from FreeIPA. A file was restored from an off-machine backup on 15 December 2026. See [Storage](../components/storage.md) and [Backup](../operations/backup-recovery.md).
+
+**Not done or not recorded:** an outage simulation, a full server rebuild, published storage benchmarks.
